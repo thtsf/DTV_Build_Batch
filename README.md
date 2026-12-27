@@ -1,0 +1,2 @@
+# DTV_Build_Batch
+TVTest、EDCB、BonDriverなどをソースからビルドするWindows用バッチファイル
