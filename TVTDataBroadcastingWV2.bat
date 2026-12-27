@@ -77,8 +77,11 @@ if "%VisualStudioVersion%" == "18.0" (
     set TOOLSET=v142
 )
 
+rem プラグインに埋め込むバージョン情報の取得
+for /f "usebackq tokens=*" %%i in (`git log -1 --abbrev^=12 --format^="%%cd-%%h" --date^=format:"%%Y-%%m-%%d-%%H-%%M-%%S"`) do set VERSION=%%i-%ARCH%
+
 rem プラグインのビルド
-MSBuild TVTDataBroadcastingWV2.sln /nologo /m /t:%TARGET% /restore /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET%;RestorePackagesConfig=true || exit /b 1
+MSBuild TVTDataBroadcastingWV2.sln /nologo /m /t:%TARGET% /restore /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET%;RestorePackagesConfig=true "/p:TVTDataBroadcastingWV2Version=L\"%VERSION%\"" || exit /b 1
 
 rem web-bmlのビルド
 pushd browser
@@ -104,11 +107,15 @@ md "%DST_DIR%"
 md "%DST_DIR%\TVTDataBroadcastingWV2\resources\dist"
 
 rem ファイルの配置
-copy /v %BIN_DIR%\TVTDataBroadcastingWV2.tvtp      "%DST_DIR%" >nul || exit /b 1
-copy /v browser\dist\TVTDataBroadcastingWV2.js     "%DST_DIR%\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
-copy /v browser\TVTDataBroadcastingWV2.html        "%DST_DIR%\TVTDataBroadcastingWV2\resources" >nul || exit /b 1
-copy /v browser\node_modules\web-bml-fonts\*.woff2 "%DST_DIR%\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
-copy /v README.md                                  "%DST_DIR%\TVTDataBroadcastingWV2_Readme.md" >nul || exit /b 1
+copy /v %BIN_DIR%\TVTDataBroadcastingWV2.tvtp              "%DST_DIR%" >nul || exit /b 1
+copy /v browser\dist\TVTDataBroadcastingWV2.js             "%DST_DIR%\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
+copy /v browser\dist\TVTDataBroadcastingWV2.js.LICENSE.txt "%DST_DIR%\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
+copy /v browser\node_modules\web-bml-fonts\*.woff2         "%DST_DIR%\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
+copy /v browser\node_modules\web-bml-fonts\LICENSE.txt     "%DST_DIR%\TVTDataBroadcastingWV2\resources\dist\fonts-LICENSE.txt" >nul || exit /b 1
+copy /v browser\TVTDataBroadcastingWV2.html                "%DST_DIR%\TVTDataBroadcastingWV2\resources" >nul || exit /b 1
+copy /v LICENSE                                            "%DST_DIR%\TVTDataBroadcastingWV2-LICENSE" >nul || exit /b 1
+copy /v LICENSE.nlohmann.json.txt                          "%DST_DIR%\TVTDataBroadcastingWV2-LICENSE.json.txt" >nul || exit /b 1
+copy /v README.md                                          "%DST_DIR%\TVTDataBroadcastingWV2_Readme.md" >nul || exit /b 1
 
 rem コミットの日付を取得
 for /f "usebackq tokens=*" %%i in (`git log -1 --format^="%%cd" --date^=format:"%%y%%m%%d"`) do set GIT_DATE=%%i

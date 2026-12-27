@@ -241,10 +241,13 @@ if /i "%TVCAPTION%" == "true" (
     popd
 )
 
+rem TVTDataBroadcastingWV2に埋め込むバージョン情報の取得
+if /i "%TVTDATA%" == "true" for /f "usebackq tokens=*" %%i in (`git -C TVTDataBroadcastingWV2 log -1 --abbrev^=12 --format^="%%cd-%%h" --date^=format:"%%Y-%%m-%%d-%%H-%%M-%%S"`) do set TVTDATA_VERSION=%%i-%ARCH%
+
 if /i "%TVTDATA%" == "true" (
     rem TVTDataBroadcastingWV2のビルド
     pushd TVTDataBroadcastingWV2
-    MSBuild TVTDataBroadcastingWV2.sln /nologo /m /t:%TARGET% /restore /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET%;RestorePackagesConfig=true || exit /b 1
+    MSBuild TVTDataBroadcastingWV2.sln /nologo /m /t:%TARGET% /restore /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET%;RestorePackagesConfig=true "/p:TVTDataBroadcastingWV2Version=L\"%TVTDATA_VERSION%\"" || exit /b 1
     popd
 
     rem TVTDataBroadcastingWV2に必要なweb-bmlのビルド
@@ -323,11 +326,15 @@ if /i "%TVCAPTION%" == "true" (
     copy /v TVCaptionMod2\TVCaptionMod2_Readme.txt              "%DST_DIR%\Plugins" >nul || exit /b 1
 )
 if /i "%TVTDATA%" == "true" (
-    copy /v TVTDataBroadcastingWV2\%ARCH_BIN_DIR%\TVTDataBroadcastingWV2.tvtp "%DST_DIR%\Plugins" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\browser\dist\TVTDataBroadcastingWV2.js     "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\browser\TVTDataBroadcastingWV2.html        "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\browser\node_modules\web-bml-fonts\*.woff2 "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\README.md                                  "%DST_DIR%\Plugins\TVTDataBroadcastingWV2_Readme.md" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\%ARCH_BIN_DIR%\TVTDataBroadcastingWV2.tvtp         "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\browser\dist\TVTDataBroadcastingWV2.js             "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\browser\dist\TVTDataBroadcastingWV2.js.LICENSE.txt "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\browser\node_modules\web-bml-fonts\*.woff2         "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\browser\node_modules\web-bml-fonts\LICENSE.txt     "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist\fonts-LICENSE.txt" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\browser\TVTDataBroadcastingWV2.html                "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\LICENSE                                            "%DST_DIR%\Plugins\TVTDataBroadcastingWV2-LICENSE" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\LICENSE.nlohmann.json.txt                          "%DST_DIR%\Plugins\TVTDataBroadcastingWV2-LICENSE.json.txt" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\README.md                                          "%DST_DIR%\Plugins\TVTDataBroadcastingWV2_Readme.md" >nul || exit /b 1
 )
 
 pushd TVTest
