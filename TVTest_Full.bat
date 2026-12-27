@@ -326,15 +326,11 @@ if /i "%TVCAPTION%" == "true" (
     copy /v TVCaptionMod2\TVCaptionMod2_Readme.txt              "%DST_DIR%\Plugins" >nul || exit /b 1
 )
 if /i "%TVTDATA%" == "true" (
-    copy /v TVTDataBroadcastingWV2\%ARCH_BIN_DIR%\TVTDataBroadcastingWV2.tvtp         "%DST_DIR%\Plugins" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\browser\dist\TVTDataBroadcastingWV2.js             "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\browser\dist\TVTDataBroadcastingWV2.js.LICENSE.txt "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\browser\node_modules\web-bml-fonts\*.woff2         "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\browser\node_modules\web-bml-fonts\LICENSE.txt     "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist\fonts-LICENSE.txt" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\browser\TVTDataBroadcastingWV2.html                "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\LICENSE                                            "%DST_DIR%\Plugins\TVTDataBroadcastingWV2-LICENSE" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\LICENSE.nlohmann.json.txt                          "%DST_DIR%\Plugins\TVTDataBroadcastingWV2-LICENSE.json.txt" >nul || exit /b 1
-    copy /v TVTDataBroadcastingWV2\README.md                                          "%DST_DIR%\Plugins\TVTDataBroadcastingWV2_Readme.md" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\%ARCH_BIN_DIR%\TVTDataBroadcastingWV2.tvtp "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\browser\dist\TVTDataBroadcastingWV2.js     "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\browser\node_modules\web-bml-fonts\*.woff2 "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\browser\TVTDataBroadcastingWV2.html        "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources" >nul || exit /b 1
+    copy /v TVTDataBroadcastingWV2\README.md                                  "%DST_DIR%\Plugins\TVTDataBroadcastingWV2_Readme.md" >nul || exit /b 1
 )
 
 pushd TVTest
