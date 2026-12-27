@@ -1,4 +1,5 @@
 @echo off
+rem g‚¢•ûFhttps://enctools.com/radi-sh-bondriver-build-bat/
 setlocal
 cd /d "%~dp0"
 

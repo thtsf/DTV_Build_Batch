@@ -1,4 +1,5 @@
 @echo off
+rem g‚¢•ûFhttps://enctools.com/b25decoder-multi2dec-build-bat/
 setlocal
 cd /d "%~dp0"
 

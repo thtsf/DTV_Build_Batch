@@ -1,4 +1,5 @@
 @echo off
+rem g‚¢•ûFhttps://enctools.com/px4-drv-winusb-build-bat/
 setlocal
 cd /d "%~dp0"
 

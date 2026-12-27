@@ -1,4 +1,5 @@
 @echo off
+rem g‚¢•ûFhttps://enctools.com/tvtest-build-bat/
 setlocal
 cd /d "%~dp0"
 

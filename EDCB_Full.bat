@@ -1,4 +1,5 @@
 @echo off
+rem g‚¢•ûFhttps://enctools.com/edcb-build-bat-full/
 setlocal
 cd /d "%~dp0"
 
