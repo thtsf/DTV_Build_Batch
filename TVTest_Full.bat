@@ -247,7 +247,7 @@ if /i "%TVTDATA%" == "true" for /f "usebackq tokens=*" %%i in (`git -C TVTDataBr
 if /i "%TVTDATA%" == "true" (
     rem TVTDataBroadcastingWV2のビルド
     pushd TVTDataBroadcastingWV2
-    MSBuild TVTDataBroadcastingWV2.sln /nologo /m /t:%TARGET% /restore /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET%;RestorePackagesConfig=true "/p:TVTDataBroadcastingWV2Version=L\"%TVTDATA_VERSION%\"" || exit /b 1
+    MSBuild TVTDataBroadcastingWV2.sln /nologo /m /t:%TARGET% /restore /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET%;RestorePackagesConfig=true "/p:TVTDataBroadcastingWV2Version=L\" ^(%TVTDATA_VERSION%^)\"" || exit /b 1
     popd
 
     rem TVTDataBroadcastingWV2に必要なweb-bmlのビルド

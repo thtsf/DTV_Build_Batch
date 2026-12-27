@@ -81,7 +81,7 @@ rem プラグインに埋め込むバージョン情報の取得
 for /f "usebackq tokens=*" %%i in (`git log -1 --abbrev^=12 --format^="%%cd-%%h" --date^=format:"%%Y-%%m-%%d-%%H-%%M-%%S"`) do set VERSION=%%i-%ARCH%
 
 rem プラグインのビルド
-MSBuild TVTDataBroadcastingWV2.sln /nologo /m /t:%TARGET% /restore /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET%;RestorePackagesConfig=true "/p:TVTDataBroadcastingWV2Version=L\"%VERSION%\"" || exit /b 1
+MSBuild TVTDataBroadcastingWV2.sln /nologo /m /t:%TARGET% /restore /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET%;RestorePackagesConfig=true "/p:TVTDataBroadcastingWV2Version=L\" ^(%VERSION%^)\"" || exit /b 1
 
 rem web-bmlのビルド
 pushd browser
