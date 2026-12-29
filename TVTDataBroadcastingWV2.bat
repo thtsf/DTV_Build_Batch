@@ -113,14 +113,12 @@ copy /v browser\node_modules\web-bml-fonts\*.woff2 "%DST_DIR%\TVTDataBroadcastin
 copy /v browser\TVTDataBroadcastingWV2.html        "%DST_DIR%\TVTDataBroadcastingWV2\resources" >nul || exit /b 1
 copy /v README.md                                  "%DST_DIR%\TVTDataBroadcastingWV2_Readme.md" >nul || exit /b 1
 
-rem コミットの日付を取得
-for /f "usebackq tokens=*" %%i in (`git log -1 --format^="%%cd" --date^=format:"%%y%%m%%d"`) do set GIT_DATE=%%i
-rem コミットハッシュの取得
-for /f "usebackq tokens=*" %%i in (`git rev-parse --short HEAD`) do set GIT_HASH=%%i
+rem コミットの日付とハッシュを取得
+for /f "usebackq tokens=*" %%i in (`git log -1 --format^="%%cd_%%h" --date^=format:"%%y%%m%%d"`) do set GIT_VERSION=%%i
 
 set ARCHIVE_SUFFIX=
 if /i "%CONFIG%" == "Debug" set ARCHIVE_SUFFIX=_Debug
-set ARCHIVE_NAME=%OUT_DIR%\TVTDataBroadcastingWV2_%GIT_DATE%_%GIT_HASH%_%ARCH%%ARCHIVE_SUFFIX%
+set ARCHIVE_NAME=%OUT_DIR%\TVTDataBroadcastingWV2_%GIT_VERSION%_%ARCH%%ARCHIVE_SUFFIX%
 
 rem アーカイブの作成
 if exist "%ARCHIVE_NAME%.7z" del "%ARCHIVE_NAME%.7z"

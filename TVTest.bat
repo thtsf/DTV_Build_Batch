@@ -141,15 +141,13 @@ copy /v data\Themes                              "%DST_DIR%\Themes" >nul || exit
 
 rem バージョン情報の取得
 for /f "usebackq tokens=2*" %%i in (`findstr /r /c:"^#define VERSION_TEXT_A" src\TVTestVersion.h`) do set VERSION=%%~j
-rem コミットの日付を取得
-for /f "usebackq tokens=*" %%i in (`git log -1 --format^="%%cd" --date^=format:"%%y%%m%%d"`) do set GIT_DATE=%%i
-rem コミットハッシュの取得
-for /f "usebackq tokens=*" %%i in (`git rev-parse --short HEAD`) do set GIT_HASH=%%i
+rem コミットの日付とハッシュを取得
+for /f "usebackq tokens=*" %%i in (`git log -1 --format^="%%cd_%%h" --date^=format:"%%y%%m%%d"`) do set GIT_VERSION=%%i
 
 set ARCHIVE_SUFFIX=
 if /i "%CRT_TYPE%" == "static" set ARCHIVE_SUFFIX=_static
 if /i "%CONFIG%"   == "Debug"  set ARCHIVE_SUFFIX=_Debug
-set ARCHIVE_NAME=%OUT_DIR%\TVTest_%VERSION%_%GIT_DATE%_%GIT_HASH%_%ARCH%%ARCHIVE_SUFFIX%
+set ARCHIVE_NAME=%OUT_DIR%\TVTest_%VERSION%_%GIT_VERSION%_%ARCH%%ARCHIVE_SUFFIX%
 
 rem アーカイブの作成
 if exist "%ARCHIVE_NAME%.7z" del "%ARCHIVE_NAME%.7z"
