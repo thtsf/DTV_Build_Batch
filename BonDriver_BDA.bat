@@ -132,14 +132,17 @@ rem 出力先フォルダの準備
 if exist "%DST_DIR%" rd /s /q "%DST_DIR%"
 md "%DST_DIR%"
 md "%DST_DIR%\bin"
+md "%DST_DIR%\ini"
 md "%DST_DIR%\doc"
 
 rem ファイルの配置
 copy /v %BIN_DIR%\*.dll            "%DST_DIR%\bin" >nul || exit /b 1
 copy /v %BIN_DIR%\x3U4Remocon.tvtp "%DST_DIR%\bin" >nul || exit /b 1
-copy /v doc                        "%DST_DIR%\doc" >nul || exit /b 1
-copy /v doc\WinSCard-x3U4          "%DST_DIR%\doc" >nul || exit /b 1
-copy /v doc\x3U4Remocon            "%DST_DIR%\doc" >nul || exit /b 1
+copy /v doc\*.ini                  "%DST_DIR%\ini" >nul || exit /b 1
+copy /v doc\WinSCard-x3U4          "%DST_DIR%\ini" >nul || exit /b 1
+copy /v doc\x3U4Remocon            "%DST_DIR%\ini" >nul || exit /b 1
+copy /v doc\*.txt                  "%DST_DIR%\doc" >nul || exit /b 1
+copy /v doc\*.md                   "%DST_DIR%\doc" >nul || exit /b 1
 
 if /i "%CONFIG%" == "Release" ren "%DST_DIR%\bin\WinSCard-x3U4.dll" WinSCard.dll || exit /b 1
 
