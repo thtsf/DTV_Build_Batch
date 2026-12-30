@@ -22,6 +22,8 @@ set TVTPLAY=true
 set NICOJK=true
 set TVCAPTION=true
 set TVTDATA=false
+set TTREC=false
+set NXKAKOLOG=false
 rem ソースのダウンロード先フォルダ
 set CLONE_DIR=
 rem アーカイブの出力先フォルダ
@@ -72,6 +74,8 @@ if /i "%REPO_ACTION%" == "del" (
     if /i "%NICOJK%"    == "true" if exist jkcnsl                 rd /s /q jkcnsl
     if /i "%TVCAPTION%" == "true" if exist TVCaptionMod2          rd /s /q TVCaptionMod2
     if /i "%TVTDATA%"   == "true" if exist TVTDataBroadcastingWV2 rd /s /q TVTDataBroadcastingWV2
+    if /i "%TTREC%"     == "true" if exist TTRec                  rd /s /q TTRec
+    if /i "%NXKAKOLOG%" == "true" if exist NXKakolog              rd /s /q NXKakolog
 )
 rem ソースのダウンロード
 if not exist TVTest git clone -b develop --recursive https://github.com/DBCTRADO/TVTest.git || exit /b 1
@@ -84,6 +88,8 @@ if /i "%NICOJK%"    == "true" if not exist NicoJK                 git clone http
 if /i "%NICOJK%"    == "true" if not exist jkcnsl                 git clone https://github.com/xtne6f/jkcnsl.git || exit /b 1
 if /i "%TVCAPTION%" == "true" if not exist TVCaptionMod2          git clone https://github.com/xtne6f/TVCaptionMod2.git || exit /b 1
 if /i "%TVTDATA%"   == "true" if not exist TVTDataBroadcastingWV2 git clone https://github.com/otya128/TVTDataBroadcastingWV2.git || exit /b 1
+if /i "%TTREC%"     == "true" if not exist TTRec                  git clone https://github.com/xtne6f/TTRec.git || exit /b 1
+if /i "%NXKAKOLOG%" == "true" if not exist NXKakolog              git clone https://github.com/xtne6f/NXKakolog.git || exit /b 1
 
 if /i "%TVCAS%" == "true" (
     copy /v /y TVTest\src\TVTestInterface.h CasProcessor >nul || exit /b 1
@@ -260,6 +266,20 @@ if /i "%TVTDATA%" == "true" (
     popd
 )
 
+if /i "%TTREC%" == "true" (
+    rem TTRecのビルド
+    pushd TTRec\src
+    MSBuild TTRec.VS2015.sln /nologo /m /t:%TARGET% /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET% || exit /b 1
+    popd
+)
+
+if /i "%NXKAKOLOG%" == "true" (
+    rem NXKakologのビルド
+    pushd NXKakolog\src
+    MSBuild NXKakolog.sln /nologo /m /t:%TARGET% /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET% || exit /b 1
+    popd
+)
+
 if /i "%TARGET%" == "Clean" exit /b 0
 
 set TVTEST_BIN_DIR=src\%PLATFORM%\%TVTEST_CONFIG%
@@ -332,11 +352,21 @@ if /i "%TVTDATA%" == "true" (
     copy /v TVTDataBroadcastingWV2\browser\TVTDataBroadcastingWV2.html        "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources" >nul || exit /b 1
     copy /v TVTDataBroadcastingWV2\README.md                                  "%DST_DIR%\Plugins\TVTDataBroadcastingWV2_Readme.md" >nul || exit /b 1
 )
+if /i "%TTREC%" == "true" (
+    copy /v TTRec\src\%ARCH_BIN_DIR%\TTRec.tvtp "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TTRec\TTRec_Exec.bat                "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TTRec\TTRec_Exec.vbs                "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TTRec\TTRec_Readme.txt              "%DST_DIR%\Plugins" >nul || exit /b 1
+)
+if /i "%NXKAKOLOG%" == "true" (
+    copy /v NXKakolog\src\%ARCH_BIN_DIR%\NXKakolog.tvtp "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v NXKakolog\Readme.txt                        "%DST_DIR%\Plugins\NXKakolog_Readme.txt" >nul || exit /b 1
+)
 
 pushd TVTest
 rem バージョン情報の取得
 for /f "usebackq tokens=2*" %%i in (`findstr /r /c:"^#define VERSION_TEXT_A" src\TVTestVersion.h`) do set VERSION=%%~j
-rem コミットの日付とハッシュを取得
+rem コミットの日付とハッシュの取得
 for /f "usebackq tokens=*" %%i in (`git log -1 --format^="%%cd_%%h" --date^=format:"%%y%%m%%d"`) do set GIT_VERSION=%%i
 popd
 
