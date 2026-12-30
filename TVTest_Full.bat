@@ -22,6 +22,7 @@ set TVTPLAY=true
 set NICOJK=true
 set TVCAPTION=true
 set TVTDATA=false
+set TVTCOMMENT=false
 set TTREC=false
 set NXKAKOLOG=false
 rem ソースのダウンロード先フォルダ
@@ -65,31 +66,33 @@ set "PATH=%VS_INSTALL_DIR%\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation
 rem ソースの削除
 if /i "%REPO_ACTION%" == "del" (
     if exist TVTest rd /s /q TVTest
-    if /i "%TVCAS%"     == "true" if exist CasProcessor           rd /s /q CasProcessor
-    if /i "%TVCAS%"     == "true" if exist TvCas                  rd /s /q TvCas
-    if /i "%BON_UDP%"   == "true" if exist BonDriver_UDP-TCP      rd /s /q BonDriver_UDP-TCP
-    if /i "%VIDEO_DEC%" == "true" if exist TVTestVideoDecoder     rd /s /q TVTestVideoDecoder
-    if /i "%TVTPLAY%"   == "true" if exist TvtPlay                rd /s /q TvtPlay
-    if /i "%NICOJK%"    == "true" if exist NicoJK                 rd /s /q NicoJK
-    if /i "%NICOJK%"    == "true" if exist jkcnsl                 rd /s /q jkcnsl
-    if /i "%TVCAPTION%" == "true" if exist TVCaptionMod2          rd /s /q TVCaptionMod2
-    if /i "%TVTDATA%"   == "true" if exist TVTDataBroadcastingWV2 rd /s /q TVTDataBroadcastingWV2
-    if /i "%TTREC%"     == "true" if exist TTRec                  rd /s /q TTRec
-    if /i "%NXKAKOLOG%" == "true" if exist NXKakolog              rd /s /q NXKakolog
+    if /i "%TVCAS%"      == "true" if exist CasProcessor           rd /s /q CasProcessor
+    if /i "%TVCAS%"      == "true" if exist TvCas                  rd /s /q TvCas
+    if /i "%BON_UDP%"    == "true" if exist BonDriver_UDP-TCP      rd /s /q BonDriver_UDP-TCP
+    if /i "%VIDEO_DEC%"  == "true" if exist TVTestVideoDecoder     rd /s /q TVTestVideoDecoder
+    if /i "%TVTPLAY%"    == "true" if exist TvtPlay                rd /s /q TvtPlay
+    if /i "%NICOJK%"     == "true" if exist NicoJK                 rd /s /q NicoJK
+    if /i "%NICOJK%"     == "true" if exist jkcnsl                 rd /s /q jkcnsl
+    if /i "%TVCAPTION%"  == "true" if exist TVCaptionMod2          rd /s /q TVCaptionMod2
+    if /i "%TVTDATA%"    == "true" if exist TVTDataBroadcastingWV2 rd /s /q TVTDataBroadcastingWV2
+    if /i "%TVTCOMMENT%" == "true" if exist TVTComment             rd /s /q TVTComment
+    if /i "%TTREC%"      == "true" if exist TTRec                  rd /s /q TTRec
+    if /i "%NXKAKOLOG%"  == "true" if exist NXKakolog              rd /s /q NXKakolog
 )
 rem ソースのダウンロード
 if not exist TVTest git clone -b develop --recursive https://github.com/DBCTRADO/TVTest.git || exit /b 1
-if /i "%TVCAS%"     == "true" if not exist CasProcessor           git clone https://github.com/logue/CasProcessor.git || exit /b 1
-if /i "%TVCAS%"     == "true" if not exist TvCas                  git clone https://github.com/logue/TvCas.git || exit /b 1
-if /i "%BON_UDP%"   == "true" if not exist BonDriver_UDP-TCP      git clone https://github.com/AngieKawai-4649/BonDriver_UDP-TCP.git || exit /b 1
-if /i "%VIDEO_DEC%" == "true" if not exist TVTestVideoDecoder     git clone https://github.com/DBCTRADO/TVTestVideoDecoder.git || exit /b 1
-if /i "%TVTPLAY%"   == "true" if not exist TvtPlay                git clone -b work-plus https://github.com/xtne6f/TvtPlay.git || exit /b 1
-if /i "%NICOJK%"    == "true" if not exist NicoJK                 git clone https://github.com/xtne6f/NicoJK.git || exit /b 1
-if /i "%NICOJK%"    == "true" if not exist jkcnsl                 git clone https://github.com/xtne6f/jkcnsl.git || exit /b 1
-if /i "%TVCAPTION%" == "true" if not exist TVCaptionMod2          git clone https://github.com/xtne6f/TVCaptionMod2.git || exit /b 1
-if /i "%TVTDATA%"   == "true" if not exist TVTDataBroadcastingWV2 git clone https://github.com/otya128/TVTDataBroadcastingWV2.git || exit /b 1
-if /i "%TTREC%"     == "true" if not exist TTRec                  git clone https://github.com/xtne6f/TTRec.git || exit /b 1
-if /i "%NXKAKOLOG%" == "true" if not exist NXKakolog              git clone https://github.com/xtne6f/NXKakolog.git || exit /b 1
+if /i "%TVCAS%"      == "true" if not exist CasProcessor           git clone https://github.com/logue/CasProcessor.git || exit /b 1
+if /i "%TVCAS%"      == "true" if not exist TvCas                  git clone https://github.com/logue/TvCas.git || exit /b 1
+if /i "%BON_UDP%"    == "true" if not exist BonDriver_UDP-TCP      git clone https://github.com/AngieKawai-4649/BonDriver_UDP-TCP.git || exit /b 1
+if /i "%VIDEO_DEC%"  == "true" if not exist TVTestVideoDecoder     git clone https://github.com/DBCTRADO/TVTestVideoDecoder.git || exit /b 1
+if /i "%TVTPLAY%"    == "true" if not exist TvtPlay                git clone -b work-plus https://github.com/xtne6f/TvtPlay.git || exit /b 1
+if /i "%NICOJK%"     == "true" if not exist NicoJK                 git clone https://github.com/xtne6f/NicoJK.git || exit /b 1
+if /i "%NICOJK%"     == "true" if not exist jkcnsl                 git clone https://github.com/xtne6f/jkcnsl.git || exit /b 1
+if /i "%TVCAPTION%"  == "true" if not exist TVCaptionMod2          git clone https://github.com/xtne6f/TVCaptionMod2.git || exit /b 1
+if /i "%TVTDATA%"    == "true" if not exist TVTDataBroadcastingWV2 git clone https://github.com/otya128/TVTDataBroadcastingWV2.git || exit /b 1
+if /i "%TVTCOMMENT%" == "true" if not exist TVTComment             git clone --recursive https://github.com/noriokun4649/TVTComment.git || exit /b 1
+if /i "%TTREC%"      == "true" if not exist TTRec                  git clone https://github.com/xtne6f/TTRec.git || exit /b 1
+if /i "%NXKAKOLOG%"  == "true" if not exist NXKakolog              git clone https://github.com/xtne6f/NXKakolog.git || exit /b 1
 
 if /i "%TVCAS%" == "true" (
     copy /v /y TVTest\src\TVTestInterface.h CasProcessor >nul || exit /b 1
@@ -266,6 +269,20 @@ if /i "%TVTDATA%" == "true" (
     popd
 )
 
+if /i "%TVTCOMMENT%" == "true" (
+    rem TVTCommentのビルド
+    pushd TVTComment
+    if /i not "%TARGET%" == "Build" (
+        if exist TVTComment\bin rd /s /q TVTComment\bin
+        if exist TVTComment\obj rd /s /q TVTComment\obj
+    )
+    if /i not "%TARGET%" == "Clean" (
+        dotnet publish TVTComment\TVTComment.csproj -c %CONFIG% /p:Platform=AnyCPU;PublishProfile=ReleaseProfile || exit /b 1
+    )
+    MSBuild Viewer\Viewer.vcxproj /nologo /m /t:%TARGET% /p:Configuration=%CONFIG%;Platform=%PLATFORM%;PlatformToolset=%TOOLSET% || exit /b 1
+    popd
+)
+
 if /i "%TTREC%" == "true" (
     rem TTRecのビルド
     pushd TTRec\src
@@ -299,8 +316,9 @@ if exist "%DST_DIR%" rd /s /q "%DST_DIR%"
 md "%DST_DIR%"
 md "%DST_DIR%\Plugins"
 md "%DST_DIR%\Themes"
-if /i "%NICOJK%"  == "true" md "%DST_DIR%\Plugins\NicoJK"
-if /i "%TVTDATA%" == "true" md "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist"
+if /i "%NICOJK%"     == "true" md "%DST_DIR%\Plugins\NicoJK"
+if /i "%TVTDATA%"    == "true" md "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist"
+if /i "%TVTCOMMENT%" == "true" md "%DST_DIR%\Plugins\TvtComment"
 
 rem ファイルの配置
 copy /v TVTest\%TVTEST_BIN_DIR%\TVTest.exe              "%DST_DIR%" >nul || exit /b 1
@@ -351,6 +369,14 @@ if /i "%TVTDATA%" == "true" (
     copy /v TVTDataBroadcastingWV2\browser\node_modules\web-bml-fonts\*.woff2 "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources\dist" >nul || exit /b 1
     copy /v TVTDataBroadcastingWV2\browser\TVTDataBroadcastingWV2.html        "%DST_DIR%\Plugins\TVTDataBroadcastingWV2\resources" >nul || exit /b 1
     copy /v TVTDataBroadcastingWV2\README.md                                  "%DST_DIR%\Plugins\TVTDataBroadcastingWV2_Readme.md" >nul || exit /b 1
+)
+if /i "%TVTCOMMENT%" == "true" (
+    copy /v TVTComment\Viewer\%BIN_DIR%\TvtComment.tvtp                              "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TVTComment\TVTComment\bin\Release\net10.0-windows\publish\TvtComment.exe "%DST_DIR%\Plugins\TvtComment" >nul || exit /b 1
+    copy /v TVTComment\TVTComment\Data                                               "%DST_DIR%\Plugins\TvtComment" >nul || exit /b 1
+    copy /v TVTComment\Viewer\TvtComment.ini                                         "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TVTComment\README.md                                                     "%DST_DIR%\Plugins\TvtComment_Readme.md" >nul || exit /b 1
+    copy /v TVTComment\CHANGELOG.md                                                  "%DST_DIR%\Plugins\TvtComment_Changelog.md" >nul || exit /b 1
 )
 if /i "%TTREC%" == "true" (
     copy /v TTRec\src\%ARCH_BIN_DIR%\TTRec.tvtp "%DST_DIR%\Plugins" >nul || exit /b 1
