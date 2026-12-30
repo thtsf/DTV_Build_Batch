@@ -277,7 +277,7 @@ if /i "%TVTCOMMENT%" == "true" (
         if exist TVTComment\obj rd /s /q TVTComment\obj
     )
     if /i not "%TARGET%" == "Clean" (
-        dotnet publish TVTComment\TVTComment.csproj -c %CONFIG% /p:Platform=AnyCPU;PublishProfile=ReleaseProfile || exit /b 1
+        dotnet publish TVTComment\TVTComment.csproj -c %CONFIG% /p:Platform=AnyCPU;PublishProfile=%CONFIG%Profile || exit /b 1
     )
     MSBuild Viewer\Viewer.vcxproj /nologo /m /t:%TARGET% /p:Configuration=%CONFIG%;Platform=%PLATFORM%;PlatformToolset=%TOOLSET% || exit /b 1
     popd
@@ -371,12 +371,12 @@ if /i "%TVTDATA%" == "true" (
     copy /v TVTDataBroadcastingWV2\README.md                                  "%DST_DIR%\Plugins\TVTDataBroadcastingWV2_Readme.md" >nul || exit /b 1
 )
 if /i "%TVTCOMMENT%" == "true" (
-    copy /v TVTComment\Viewer\%BIN_DIR%\TvtComment.tvtp                              "%DST_DIR%\Plugins" >nul || exit /b 1
-    copy /v TVTComment\TVTComment\bin\Release\net10.0-windows\publish\TvtComment.exe "%DST_DIR%\Plugins\TvtComment" >nul || exit /b 1
-    copy /v TVTComment\TVTComment\Data                                               "%DST_DIR%\Plugins\TvtComment" >nul || exit /b 1
-    copy /v TVTComment\Viewer\TvtComment.ini                                         "%DST_DIR%\Plugins" >nul || exit /b 1
-    copy /v TVTComment\README.md                                                     "%DST_DIR%\Plugins\TvtComment_Readme.md" >nul || exit /b 1
-    copy /v TVTComment\CHANGELOG.md                                                  "%DST_DIR%\Plugins\TvtComment_Changelog.md" >nul || exit /b 1
+    copy /v TVTComment\Viewer\%BIN_DIR%\TvtComment.tvtp                               "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TVTComment\TVTComment\bin\%CONFIG%\net10.0-windows\publish\TvtComment.exe "%DST_DIR%\Plugins\TvtComment" >nul || exit /b 1
+    copy /v TVTComment\TVTComment\Data                                                "%DST_DIR%\Plugins\TvtComment" >nul || exit /b 1
+    copy /v TVTComment\Viewer\TvtComment.ini                                          "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TVTComment\README.md                                                      "%DST_DIR%\Plugins\TvtComment_Readme.md" >nul || exit /b 1
+    copy /v TVTComment\CHANGELOG.md                                                   "%DST_DIR%\Plugins\TvtComment_Changelog.md" >nul || exit /b 1
 )
 if /i "%TTREC%" == "true" (
     copy /v TTRec\src\%ARCH_BIN_DIR%\TTRec.tvtp "%DST_DIR%\Plugins" >nul || exit /b 1

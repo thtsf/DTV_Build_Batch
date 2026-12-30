@@ -87,7 +87,7 @@ if /i not "%TARGET%" == "Build" (
     if exist TVTComment\obj rd /s /q TVTComment\obj
 )
 if /i not "%TARGET%" == "Clean" (
-    dotnet publish TVTComment\TVTComment.csproj -c %CONFIG% /p:Platform=AnyCPU;PublishProfile=ReleaseProfile || exit /b 1
+    dotnet publish TVTComment\TVTComment.csproj -c %CONFIG% /p:Platform=AnyCPU;PublishProfile=%CONFIG%Profile || exit /b 1
 )
 
 rem TvtComment.tvtpのビルド
@@ -104,12 +104,12 @@ md "%DST_DIR%"
 md "%DST_DIR%\TvtComment"
 
 rem ファイルの配置
-copy /v Viewer\%BIN_DIR%\TvtComment.tvtp                              "%DST_DIR%" >nul || exit /b 1
-copy /v TVTComment\bin\Release\net10.0-windows\publish\TvtComment.exe "%DST_DIR%\TvtComment" >nul || exit /b 1
-copy /v TVTComment\Data                                               "%DST_DIR%\TvtComment" >nul || exit /b 1
-copy /v Viewer\TvtComment.ini                                         "%DST_DIR%" >nul || exit /b 1
-copy /v README.md                                                     "%DST_DIR%\TvtComment_Readme.md" >nul || exit /b 1
-copy /v CHANGELOG.md                                                  "%DST_DIR%\TvtComment_Changelog.md" >nul || exit /b 1
+copy /v Viewer\%BIN_DIR%\TvtComment.tvtp                               "%DST_DIR%" >nul || exit /b 1
+copy /v TVTComment\bin\%CONFIG%\net10.0-windows\publish\TvtComment.exe "%DST_DIR%\TvtComment" >nul || exit /b 1
+copy /v TVTComment\Data                                                "%DST_DIR%\TvtComment" >nul || exit /b 1
+copy /v Viewer\TvtComment.ini                                          "%DST_DIR%" >nul || exit /b 1
+copy /v README.md                                                      "%DST_DIR%\TvtComment_Readme.md" >nul || exit /b 1
+copy /v CHANGELOG.md                                                   "%DST_DIR%\TvtComment_Changelog.md" >nul || exit /b 1
 
 rem バージョン情報の取得
 for /f "usebackq tokens=3 delims=<>" %%i in (`findstr /c:"<Version>" TVTComment\TVTComment.csproj`) do set VERSION=%%i
