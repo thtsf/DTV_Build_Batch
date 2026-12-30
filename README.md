@@ -12,4 +12,5 @@ TVTest、EDCB、BonDriverなどをソースからビルドするWindows用バッ
 - `px4_drv_winusb.bat`: [WinUSB版px4_drvをビルドするバッチファイル](https://enctools.com/px4-drv-winusb-build-bat/)
 - `BonDriver_BDA.bat`: [radi-sh版BonDriverをビルドするバッチファイル](https://enctools.com/radi-sh-bondriver-build-bat/)
 - `BonDriverProxyExD.bat`: [BonDriverProxyExDをビルドするバッチファイル](https://enctools.com/bondriverproxyexd-build-bat/)
+- `TVTComment.bat`: [TVTCommentをビルドするバッチファイル](https://enctools.com/tvtcomment-build-bat/)
 - `TVTDataBroadcastingWV2.bat`: [TVTDataBroadcastingWV2をビルドするバッチファイル](https://enctools.com/tvtdatabroadcastingwv2-build-bat/)
