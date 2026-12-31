@@ -7,6 +7,7 @@ TVTest、EDCB、BonDriverなどをソースからビルドするWindows用バッ
 - `EDCB_Full.bat`: [EDCBをビルドするバッチファイル（完全版）](https://enctools.com/edcb-build-bat-full/)
 - `B25Decoder_libaribb25.bat`: [B25Decoder.dll（libaribb25）をビルドするバッチファイル](https://enctools.com/b25decoder-build-bat/)
 - `B25Decoder_Multi2Dec.bat`: [B25Decoder.dll（Multi2Dec）をビルドするバッチファイル](https://enctools.com/b25decoder-multi2dec-build-bat/)
+- `Multi2Dec.bat`: [Multi2Decをビルドするバッチファイル](https://enctools.com/multi2dec-build-bat/)
 - `CasProcessor.bat`: [CasProcessor.tvtpをビルドするバッチファイル](https://enctools.com/casprocessor-build-bat/)
 - `TvCas.bat`: [B25.tvcasをビルドするバッチファイル](https://enctools.com/tvcas-build-bat/)
 - `px4_drv_winusb.bat`: [WinUSB版px4_drvをビルドするバッチファイル](https://enctools.com/px4-drv-winusb-build-bat/)
