@@ -25,6 +25,7 @@ set TVTDATA=false
 set TVTCOMMENT=false
 set TTREC=false
 set NXKAKOLOG=false
+set ANNICT_REC=false
 rem ソースのダウンロード先フォルダ
 set CLONE_DIR=
 rem アーカイブの出力先フォルダ
@@ -78,6 +79,7 @@ if /i "%REPO_ACTION%" == "del" (
     if /i "%TVTCOMMENT%" == "true" if exist TVTComment             rd /s /q TVTComment
     if /i "%TTREC%"      == "true" if exist TTRec                  rd /s /q TTRec
     if /i "%NXKAKOLOG%"  == "true" if exist NXKakolog              rd /s /q NXKakolog
+    if /i "%ANNICT_REC%" == "true" if exist TVTestAnnictRecorder   rd /s /q TVTestAnnictRecorder
 )
 rem ソースのダウンロード
 if not exist TVTest git clone -b develop --recursive https://github.com/DBCTRADO/TVTest.git || exit /b 1
@@ -93,6 +95,7 @@ if /i "%TVTDATA%"    == "true" if not exist TVTDataBroadcastingWV2 git clone htt
 if /i "%TVTCOMMENT%" == "true" if not exist TVTComment             git clone --recursive https://github.com/noriokun4649/TVTComment.git || exit /b 1
 if /i "%TTREC%"      == "true" if not exist TTRec                  git clone https://github.com/xtne6f/TTRec.git || exit /b 1
 if /i "%NXKAKOLOG%"  == "true" if not exist NXKakolog              git clone https://github.com/xtne6f/NXKakolog.git || exit /b 1
+if /i "%ANNICT_REC%" == "true" if not exist TVTestAnnictRecorder   git clone https://github.com/SlashNephy/TVTestAnnictRecorder.git || exit /b 1
 
 if /i "%TVCAS%" == "true" (
     copy /v /y TVTest\src\TVTestInterface.h CasProcessor >nul || exit /b 1
@@ -297,6 +300,13 @@ if /i "%NXKAKOLOG%" == "true" (
     popd
 )
 
+if /i "%ANNICT_REC%" == "true" (
+    rem TVTestAnnictRecorderのビルド
+    pushd TVTestAnnictRecorder
+    MSBuild TVTestAnnictRecorder.sln /nologo /m /t:%TARGET% /p:Configuration=%CONFIG%;Platform=%ARCH%;PlatformToolset=%TOOLSET% "/p:ForceImportAfterCppProps=%VCPKG_ROOT%\scripts\buildsystems\msbuild\vcpkg.props" "/p:ForceImportAfterCppTargets=%VCPKG_ROOT%\scripts\buildsystems\msbuild\vcpkg.targets" || exit /b 1
+    popd
+)
+
 if /i "%TARGET%" == "Clean" exit /b 0
 
 set TVTEST_BIN_DIR=src\%PLATFORM%\%TVTEST_CONFIG%
@@ -387,6 +397,12 @@ if /i "%TTREC%" == "true" (
 if /i "%NXKAKOLOG%" == "true" (
     copy /v NXKakolog\src\%ARCH_BIN_DIR%\NXKakolog.tvtp "%DST_DIR%\Plugins" >nul || exit /b 1
     copy /v NXKakolog\Readme.txt                        "%DST_DIR%\Plugins\NXKakolog_Readme.txt" >nul || exit /b 1
+)
+if /i "%ANNICT_REC%" == "true" (
+    copy /v TVTestAnnictRecorder\%ARCH%\%CONFIG%\*.dll               "%DST_DIR%" >nul || exit /b 1
+    copy /v TVTestAnnictRecorder\%ARCH%\%CONFIG%\AnnictRecorder.tvtp "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TVTestAnnictRecorder\AnnictRecorder.ini                  "%DST_DIR%\Plugins" >nul || exit /b 1
+    copy /v TVTestAnnictRecorder\README.md                           "%DST_DIR%\Plugins\AnnictRecorder_Readme.md" >nul || exit /b 1
 )
 
 pushd TVTest
