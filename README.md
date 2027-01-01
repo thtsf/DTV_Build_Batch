@@ -15,3 +15,4 @@ TVTest、EDCB、BonDriverなどをソースからビルドするWindows用バッ
 - `BonDriverProxyExD.bat`: [BonDriverProxyExDをビルドするバッチファイル](https://enctools.com/bondriverproxyexd-build-bat/)
 - `TVTComment.bat`: [TVTCommentをビルドするバッチファイル](https://enctools.com/tvtcomment-build-bat/)
 - `TVTDataBroadcastingWV2.bat`: [TVTDataBroadcastingWV2をビルドするバッチファイル](https://enctools.com/tvtdatabroadcastingwv2-build-bat/)
+- `TVTestAnnictRecorder.bat`: [TVTestAnnictRecorderをビルドするバッチファイル](https://enctools.com/tvtestannictrecorder-build-bat/)
