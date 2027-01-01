@@ -5,6 +5,7 @@ TVTest、EDCB、BonDriverなどをソースからビルドするWindows用バッ
 - `TVTest_Full.bat`: [TVTestをビルドするバッチファイル（完全版）](https://enctools.com/tvtest-build-bat-full/)
 - `EDCB.bat`: [EDCBをビルドするバッチファイル](https://enctools.com/edcb-build-bat/)
 - `EDCB_Full.bat`: [EDCBをビルドするバッチファイル（完全版）](https://enctools.com/edcb-build-bat-full/)
+- `RockbarForEDCB.bat`: [Rockbar for EDCBをビルドするバッチファイル](https://enctools.com/rockbar-for-edcb-build-bat/)
 - `B25Decoder_libaribb25.bat`: [B25Decoder.dll（libaribb25）をビルドするバッチファイル](https://enctools.com/b25decoder-build-bat/)
 - `B25Decoder_Multi2Dec.bat`: [B25Decoder.dll（Multi2Dec）をビルドするバッチファイル](https://enctools.com/b25decoder-multi2dec-build-bat/)
 - `Multi2Dec.bat`: [Multi2Decをビルドするバッチファイル](https://enctools.com/multi2dec-build-bat/)
